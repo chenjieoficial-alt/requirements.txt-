@@ -11,7 +11,7 @@ from discord.ext import commands
 from discord.ui import Button, Modal, Select, TextInput, View
 
 TOKEN = os.getenv("DISCORD_TOKEN", "").strip()
-SHOP_CHANNEL_ID = int(os.getenv("SHOP_CHANNEL_ID", "1586114205445128355"))
+SHOP_CHANNEL_ID = int(os.getenv("SHOP_CHANNEL_ID", "1386133958651285628"))
 STAFF_LOG_CHANNEL_ID = int(os.getenv("STAFF_LOG_CHANNEL_ID", "0"))
 ROBLOX_COOKIE = os.getenv("ROBLOX_COOKIE", "").strip()
 GITHUB_RAW_BASE = os.getenv(
