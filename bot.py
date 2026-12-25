@@ -16,7 +16,7 @@ STAFF_LOG_CHANNEL_ID = int(os.getenv("STAFF_LOG_CHANNEL_ID", "0"))
 ROBLOX_COOKIE = os.getenv("ROBLOX_COOKIE", "").strip()
 GITHUB_RAW_BASE = os.getenv(
     "GITHUB_RAW_BASE",
-    "https://raw.githubusercontent.com/chenjieoficial/TU_REPO/main/deliverables",
+    "https://raw.githubusercontent.com/chenjieoficial/requirements.txt/main/deliverables",
 ).rstrip("/")
 PORT = int(os.getenv("PORT", "10000"))
 
