@@ -49,15 +49,18 @@ class RobloxAPI:
 
     def get_csrf_token(self) -> bool:
         try:
+            self.session.cookies.set(".ROBLOSECURITY", self.cookie, domain=".roblox.com")
             headers = Config.get_headers()
-            if self.cookie:
-                headers["Cookie"] = f".ROBLOSECURITY={self.cookie}"
+            headers["Cookie"] = f".ROBLOSECURITY={self.cookie}"
             r = self.session.post(Config.LOGOUT_URL, headers=headers, timeout=12)
-            if "x-csrf-token" in r.headers:
-                self.csrf_token = r.headers["x-csrf-token"]
+            token = r.headers.get("x-csrf-token") or r.headers.get("X-CSRF-TOKEN")
+            if token:
+                self.csrf_token = token
                 logger.debug("CSRF refreshed")
                 return True
-            logger.error("no x-csrf-token in headers")
+            logger.error(
+                f"no x-csrf-token (status={r.status_code} body={r.text[:120]!r})"
+            )
             return False
         except Exception as e:
             logger.error(f"CSRF error: {e}")
